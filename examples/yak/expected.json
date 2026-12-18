@@ -1,0 +1,20 @@
+[
+  {
+    "file": "6002.eml",
+    "box": "6002",
+    "uid": 1,
+    "uidvalidity": 1679605489,
+    "caller": "88000001",
+    "milliseconds": 1000,
+    "transcript": "这是一条示例转写，音频是测试音。"
+  },
+  {
+    "file": "6003.eml",
+    "box": "6003",
+    "uid": 1,
+    "uidvalidity": 2972696405,
+    "caller": "88000001",
+    "milliseconds": 2000,
+    "transcript": ""
+  }
+]

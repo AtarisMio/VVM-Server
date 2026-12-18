@@ -1,0 +1,56 @@
+package main
+
+import (
+	"encoding/json"
+	"math"
+	"os"
+	"path/filepath"
+	"testing"
+)
+
+// Expose only synthetic test data. Credentials never enter the fixture files.
+func TestYakSamples(t *testing.T) {
+	dir := os.Getenv("VVM_FIXTURE_DIR")
+	if dir == "" {
+		t.Fatal("missing output directory")
+	}
+	s := newStore()
+	caller := "88000001"
+	type sampleRecord struct {
+		File   string `json:"file"`
+		Box    string `json:"box"`
+		UID    uint32 `json:"uid"`
+		Valid  uint32 `json:"uidvalidity"`
+		Caller string `json:"caller"`
+		Millis int    `json:"milliseconds"`
+		Text   string `json:"transcript"`
+	}
+	var records []sampleRecord
+	for i, box := range []string{"6002", "6003"} {
+		audio := make([]int16, 8000*(i+1))
+		for n := range audio {
+			x := float64(n) / 8000
+			audio[n] = int16(7400 * math.Sin(2*math.Pi*float64(440+i*220)*x))
+		}
+		text := ""
+		if i == 0 {
+			text = "这是一条示例转写，音频是测试音。"
+		}
+		if err := s.deposit(box, caller, audio, text); err != nil {
+			t.Fatal(err)
+		}
+		m := s.List(box)[0]
+		filename := box + ".eml"
+		if err := os.WriteFile(filepath.Join(dir, filename), m.Raw, 0644); err != nil {
+			t.Fatal(err)
+		}
+		records = append(records, sampleRecord{filename, box, m.UID, s.Validity(box), caller, len(audio) / 8, text})
+	}
+	data, err := json.MarshalIndent(records, "", "  ")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err = os.WriteFile(filepath.Join(dir, "expected.json"), append(data, 10), 0644); err != nil {
+		t.Fatal(err)
+	}
+}

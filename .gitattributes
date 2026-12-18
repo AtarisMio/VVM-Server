@@ -1,0 +1,10 @@
+* text=auto
+*.go text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.command text eol=lf
+*.md text eol=lf
+*.conf text eol=lf
+*.eml -text whitespace=cr-at-eol
+*.pdf binary
+*.png binary

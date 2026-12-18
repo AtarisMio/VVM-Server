@@ -1,0 +1,403 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>Yak Phone · 第三方可视语音信箱接入建议</title><meta name="viewport" content="width=device-width, initial-scale=1"><style>*{box-sizing:border-box}body{margin:0;background:#e9eff4;color:#183349;font:15px/1.68 "PingFang SC","Microsoft YaHei",Arial,sans-serif}section{width:210mm;min-height:296.6mm;background:white;margin:20px auto;padding:13mm 16mm 19mm;position:relative}header,footer{display:flex;align-items:center;justify-content:space-between;letter-spacing:.08em;font:600 11px Arial;color:#567183}header{padding-bottom:13px;border-bottom:1px solid #bed2da;margin-bottom:28px}header b{font-size:16px;letter-spacing:1px;color:#132f46}header span,a,h3,h2 em{color:#007b75}header small{font-size:10px;letter-spacing:1.3px}footer{position:absolute;bottom:10mm;left:16mm;right:16mm;border-top:1px solid #cddde1;padding-top:9px;font-size:11px}footer a{text-decoration:none}a{text-underline-offset:3px;text-decoration-color:#9dcdca}h2{font-size:1.88em;line-height:1.3;margin:0 0 .95em;letter-spacing:-.02em}h2 em{display:inline-block;font:600 .8em Arial,"PingFang SC";padding-right:16px;margin-right:16px;border-right:2px solid #6ad2c1}h3{font-size:1.15em;margin:1.3em 0 .45em}p{margin:.83em 0}strong,th{color:#0d2940}ol,ul{padding-left:1.45em}li{padding-left:.26em;margin:.54em 0}li::marker{color:#047d7b;font-weight:600}blockquote{margin:1.25em 0;border-left:3px solid #109f93;background:#edf8f6;padding:1em 1.1em}blockquote p{margin:0}table{width:100%;border-collapse:collapse;font-size:.92em;line-height:1.52;margin:1.22em 0}table td,table th{text-align:left;padding:.65em .75em;vertical-align:top;border-bottom:1px solid #d6e4e9;overflow-wrap:anywhere}th{background:#e6f2f4}tr:nth-child(even){background:#f6f9fb}th:first-child{width:21%}td:first-child{font-weight:550;color:#183c54}code{font: .9em Menlo,Monaco,monospace;overflow-wrap:anywhere;background:#f0f5f8;padding:.1em .15em}pre{padding:1em;color:#c6f6ed;background:#15344b;border-radius:7px;line-height:1.4}pre code{background:none;font-size:.83em;padding:0;white-space:pre-wrap}img{display:block;width:93%;max-width:100%;margin:auto;border:1px solid #d7e6e9}#p11 table:last-of-type th:first-child{width:36%}#p13 th:first-child{width:9%}#p13 th:last-child{width:12%}#p13 th:nth-child(3){width:49%}.matrix main{font-size:14px}.matrix table{font-size:.94em;table-layout:fixed}.matrix th:first-child{width:14%}.matrix th:nth-child(2){width:9%}.matrix th:nth-child(3){width:29%}.matrix th:nth-child(4){width:19%}.matrix td,.matrix th{padding:.66em .55em}.matrix h2 em{font-size:.77em}.lead{margin-top:60px;color:#00847f;font-weight:600;letter-spacing:1.6px;font-size:13px}h1{font-size:55px;line-height:1.25;letter-spacing:.026em;margin:21px 0 4px}.subtitle{font-size:26px;color:#27526d;font-weight:500}.intro{font-size:17px;line-height:1.9;margin:30px 0}.flow{display:flex;align-items:center;justify-content:space-around;padding:22px;background:#13384d;color:#8ddcd3;font-size:18px;border-radius:10px;margin:25px 0 45px}.flow b{font-weight:500;color:#fff}.toc{column-count:2;column-gap:32px}.toc a{display:flex;align-items:center;justify-content:space-between;line-height:2.85;border-bottom:1px solid #d9e6ea;color:#25445d;text-decoration:none;break-inside:avoid;font-size:14px}.toc b{font:600 13px Arial;color:#007b75}.hint{font-size:13px;color:#5a7080;margin-top:28px}
+@media screen and (max-width:800px){section{width:100%;min-height:0;padding:20px 18px 60px}footer{left:18px;right:18px;bottom:16px}header small{display:none}main{overflow-x:auto}.toc{column-count:1}.lead{margin-top:10px;font-size:11px}h1{font-size:35px}.subtitle{font-size:20px}h2{font-size:21px}.flow{font-size:14px;padding:12px}.matrix table{min-width:655px}table{min-width:470px}pre{min-width:570px}img{width:100%}}
+@page{size:A4;margin:0}@media print{body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}section{margin:0;break-after:page;height:296.6mm}section:last-child{break-after:auto}}
+
+header b{font-size:13px;letter-spacing:1.1px}header small{color:#227470}footer{font-family:Arial,"PingFang SC",sans-serif}
+h1{font-size:2.12em;line-height:1.36;margin:6px 0 19px;color:#0c334d;letter-spacing:0}h2{font-size:1.72em;line-height:1.38;margin-bottom:.8em}main{font-size:15px}.bar{height:4px;width:50px;background:#0d9488;border-radius:3px;margin:2em 0 1em}
+.contacts{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:1em}.contacts a{display:flex;flex-direction:column;gap:2px;background:#edf5f7;color:#154460;padding:.72em .95em;text-decoration:none;border-radius:6px;font-size:.93em}.contacts b{font-size:1.01em;color:#006d6a}.contacts span{font-size:.87em;color:#445c75}
+.scheme{padding:1.22em 1.12em;background:#f1f6f9;border-radius:9px;display:flex;flex-direction:column;gap:.55em;font-size:.94em}.tier{display:grid;align-items:center;gap:1em;grid-template-columns:1.05fr 2.6fr}.tier b{display:block;color:white;background:#153d55;padding:.7em;text-align:center;border-radius:6px}.tier.v b{background:#007970}.tier span{line-height:1.5}.connector{padding-left:1.1em;color:#06716a;font-size:.93em;line-height:1.4}.connector i{padding-right:.95em;font-style:normal;font-weight:700}#p7 table th:first-child{width:11%}#p7 table th:nth-child(2){width:41%}#p8 table th:first-child{width:24%}#p8 table th:nth-child(2){width:32%}#p6 table th:first-child{width:29%}
+#p9 pre{font-size:1.02em}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}pre code{line-height:1.5;font-size:.9em}.sheet{font-size:.76em;letter-spacing:.12em;font-weight:600;color:#097770;margin-bottom:1.1em}
+@media screen and (max-width:800px){.scheme{font-size:13px}.contacts{grid-template-columns:1fr}pre{min-width:0}header small{display:none}h1{font-size:28px}table{min-width:0}h2{font-size:20px}.tier{grid-template-columns:1fr 1.85fr}.tier b{padding:.7em .3em}footer{font-size:9px}}
+</style><body><section id="p1"><header><b>VVM <span> / </span> SIP</b><small>YAK PHONE　·　INTEGRATION PROPOSAL</small></header>
+    <main><div class="sheet">建议功能　/　FEATURE REQUEST</div><h1>希望 Yak Phone 支持第三方可视语音信箱</h1><p>Yak 团队好，希望能在每个 SIP 账户下单独配置可视语音信箱。无人接听时，上游电话系统把呼叫转给独立的 VVM Server 录音。即使 Yak 当时不在线，用户下次打开应用也能看到原始留言时间、主叫号码、时长和未听状态，点开即可播放，有转写时同时显示文字。</p>
+<p><strong>希望首版支持以下三项功能。</strong></p>
+<ol>
+<li>在 SIP 账户中启用「语音信箱」，独立填写 IMAPS 地址、端口、信箱账号和认证信息，支持选择客户端证书。SIP 和信箱可以由不同服务提供。</li>
+<li>在独立的留言列表按账户查看、刷新和播放。通过 IMAP 获取 MIME 中的音频与可选转写，按原始时间排序。手机和平板共享已听状态，列表预取保留未听。</li>
+<li>支持在启动、回到前台、恢复联网和手动刷新时同步。若上游支持 SIP MWI，可通过 <code>message-summary</code> 更新角标并触发取件。缺少 MWI 时仍能收听。</li>
+</ol>
+<p>我们可以提供本地参考服务、两封可直接解析的 EML 样本和联调脚本。首轮按 GSMA TS.46 的语音取件子集互通。我们已用 Asterisk 在隔离环境验证无人接听后的转接、录音和取件。来电转接、录音、转写生成和存储由服务端完成。Yak 无需代接来电，也无需把留言写入短信会话。</p>
+<p><strong>想请团队确认</strong>，能否先支持手动配置信箱、IMAPS 双向 TLS 及音频播放？如果已有 MWI 能力，是否可以将订阅结果关联到指定账户的信箱，并在前台触发同步？</p>
+<p>附件按整体架构、Yak 接口与验收、服务端实现证据、SIP 转接录音四部分编排。完整的运营商开通、通知平台和语音回复可留到后续讨论。</p><div class="contacts"><a href="#p2"><b>01　整体架构</b><span>02–03　角色、接口与数据流</span></a><a href="#p4"><b>02　Yak 客户端</b><span>04–07　首版范围、报文和验收</span></a><a href="#p8"><b>03　协议与实现</b><span>08　服务端能力、差异及源码</span></a><a href="#p9"><b>04　SIP 接入</b><span>09–10　Asterisk 录音与复现</span></a></div></main>
+    <footer><a href="#p1">需求与目录 ↑</a><span>第三方可视语音信箱　 /　2026.12.18</span><b>01　/　10</b></footer></section><section id="p2"><header><b>VVM <span> / </span> SIP</b><small>YAK PHONE　·　INTEGRATION PROPOSAL</small></header>
+    <main><div class="sheet">01　/　整体架构</div><h2>一通未接来电如何变成一条留言</h2><p>手机和平板都不在线时，来电人仍然可以留言。电话系统通过 SIP 把呼叫转给录音入口，录音保存后才产生可同步的记录。用户稍后打开 Yak，能够查到原始留言时间和内容。</p>
+<div class="scheme" aria-label="从无人接听到播放留言">
+<div class="tier"><b>SIP 电话系统</b><span>按被叫账户振铃，无人接听后转接</span></div>
+<div class="connector"><i>↓</i>SIP INVITE 指定信箱，RTP 传递主叫语音</div>
+<div class="tier v"><b>VVM 录音入口</b><span>验证目标，播放问候及提示音，接收主叫媒体</span></div>
+<div class="connector"><i>↓</i>录音、信箱、主叫与原始时间</div>
+<div class="tier v"><b>信箱服务</b><span>保存音频与可选文字，分配 UID，维护已听状态</span></div>
+<div class="connector"><i>↕</i>IMAPS 取件与回写　 ·　 MWI 或推送可选</div>
+<div class="tier"><b>Yak Phone</b><span>按账户显示留言，播放录音，跨设备同步</span></div></div>
+<table>
+<thead>
+<tr>
+<th>参与方</th>
+<th>负责</th>
+<th>不依赖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SIP 电话系统</td>
+<td>注册与振铃、等待时长、忙线或无人接听时转接、可信的原被叫标识</td>
+<td>Yak 在后台持续运行</td>
+</tr>
+<tr>
+<td>录音入口</td>
+<td>根据已授权的路由定位信箱，播放问候和提示音，接收主叫媒体，提交录音</td>
+<td>Yak 代接、开启麦克风或上传录音</td>
+</tr>
+<tr>
+<td>VVM Server</td>
+<td>保存音频、原始时间与可选转写，提供取件、授权、状态同步和变更提示</td>
+<td>特定电话设备或某一家 PBX 的内部数据库</td>
+</tr>
+<tr>
+<td>Yak Phone</td>
+<td>绑定账户、展示列表、播放、显示转写、同步状态</td>
+<td>在客户端实现录音服务器或语音识别</td>
+</tr>
+</tbody>
+</table>
+<p><strong>划界</strong>　<a href="https://www.gsma.com/newsroom/wp-content/uploads/TS.46-v2.0.pdf#page=8">TS.46 §2.1</a>描述客户端取件。SIP 转接、RTP 录制、MWI 和本项目的 mTLS 策略是独立的集成选择。这里采用手动配置和已实现的协议子集，未声明完整 TS.46 兼容。</p></main>
+    <footer><a href="#p1">需求与目录 ↑</a><span>第三方可视语音信箱　 /　2026.12.18</span><b>02　/　10</b></footer></section><section id="p3"><header><b>VVM <span> / </span> SIP</b><small>YAK PHONE　·　INTEGRATION PROPOSAL</small></header>
+    <main><div class="sheet">01　/　整体架构</div><h2>接口分工与一条留言的生命周期</h2><table>
+<thead>
+<tr>
+<th>接口</th>
+<th>发起方 → 接收方</th>
+<th>Yak 的首版工作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SIP INVITE、RTP / SRTP</td>
+<td>上游电话系统 → 录音入口</td>
+<td>无。PBX 将未接呼叫转给已配置的信箱地址</td>
+</tr>
+<tr>
+<td>IMAPS</td>
+<td>Yak → VVM Server</td>
+<td>必需。认证、枚举、下载邮件、读取及修改已听状态</td>
+</tr>
+<tr>
+<td>MIME 附件</td>
+<td>VVM Server → Yak，经 IMAPS 返回</td>
+<td>必需。解码语音，按需展示文本，无文本也可播放</td>
+</tr>
+<tr>
+<td>SIP MWI</td>
+<td>Yak → 订阅服务，服务 → Yak NOTIFY</td>
+<td>可选增强。按账户订阅计数并触发同步</td>
+</tr>
+<tr>
+<td>平台通知</td>
+<td>通知服务 → 已授权终端</td>
+<td>后续协商。当前仅显示本地事件，不会向设备平台发送</td>
+</tr>
+<tr>
+<td>Web 与 HTTPS 演示接口</td>
+<td>本机演示控制台 → VVM Server</td>
+<td>无。联调用于产生测试来电和交叉核验结果</td>
+</tr>
+</tbody>
+</table>
+<h3>从挂断到跨设备收听</h3>
+<ol>
+<li>上游把打给 6002 的未接呼叫转入 6002。来电人的号码用于显示，目标信箱来自受信任的路由。两者分开处理。</li>
+<li>服务端保存录音后分配 UID，生成含音频和可选文字的 MIME。新计数为 1 条未听、0 条已听。推送丢失不会丢掉留言。</li>
+<li>手机回前台时独立登录信箱，按 UID 对账。用户点播放并实际听到音频时，手机写入已听标志。平板下一次同步读到同一状态。</li>
+<li>设备解绑后，该设备停止取件并清除本机访问凭据。其他设备的信箱绑定保持有效。来电注册和历史留言访问可以独立失效或恢复。</li>
+</ol>
+<p><strong>三种不同的地址</strong>　SIP 注册域、消息等待订阅地址和 IMAPS 主机都可不同。PBX 需要明确提供信箱路由。仅有 SIP 账号或一条 MWI 通知无法推导信箱密码、客户端证书或录音下载地址。</p>
+<p><strong>联调边界</strong>　现有程序在一台机器上演示全流程，数据随进程退出而清空。接入真实终端前需要受控的测试地址、设备凭据和独立的服务端存储。</p></main>
+    <footer><a href="#p1">需求与目录 ↑</a><span>第三方可视语音信箱　 /　2026.12.18</span><b>03　/　10</b></footer></section><section id="p4"><header><b>VVM <span> / </span> SIP</b><small>YAK PHONE　·　INTEGRATION PROPOSAL</small></header>
+    <main><div class="sheet">02　/　Yak 客户端</div><h2>首版用户体验</h2><blockquote>
+<p><strong>建议先做可手动配置的 IMAPS 收件箱。</strong> 用户无需等待推送即可看到和收听留言。MWI 可作为下一项增量，推送注册、运营商激活和语音回复单独排期。</p>
+</blockquote>
+<h3>P0　绑定一个 SIP 账户的信箱</h3>
+<table>
+<thead>
+<tr>
+<th>设置</th>
+<th>客户端要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>语音信箱开关</td>
+<td>每个 SIP 账户可独立开关。禁用信箱不注销 SIP，SIP 临时离线不隐藏历史留言</td>
+</tr>
+<tr>
+<td>服务器与端口</td>
+<td>独立配置 IMAPS 主机和端口，建议默认 993，可覆盖。使用隐式 TLS 并校验服务端身份。本地示例端口动态分配</td>
+</tr>
+<tr>
+<td>信箱登录</td>
+<td>独立的登录名和口令。默认不复制 SIP 登录信息。敏感值由系统安全存储管理</td>
+</tr>
+<tr>
+<td>客户端证书</td>
+<td>按账户选择客户端身份，允许不同设备使用不同证书。此参考服务要求 mTLS 并另做 IMAP LOGIN。私有 CA 与客户端身份分栏</td>
+</tr>
+<tr>
+<td>测试连接</td>
+<td>区分服务不可达、证书无效、缺少客户端证书、认证失败和无权打开 INBOX。错误提示不回显口令或私钥</td>
+</tr>
+</tbody>
+</table>
+<h3>P0　查找、播放和同步</h3>
+<ul>
+<li>「语音信箱」有独立入口，支持全部账户和单账户筛选。同一主叫留给两个账户的消息分别显示，账户标签不写入转写或短信。</li>
+<li>每行显示所属账户、主叫或匿名、原始留言时间、时长、未听标记。详情支持播放、暂停、定位、显示可选转写和手动标为未听。</li>
+<li>加载失败保留已缓存记录并提示重试。网络错误不能显示为「暂无留言」。证书失效只影响对应信箱。注销账户时移除凭据和该账户缓存。</li>
+<li>只在实际开始播放或用户主动标记后写已听。下载、列表预取、展开文本或音频解码失败都不改变状态。下次同步时另一台设备跟随服务端状态。</li>
+</ul></main>
+    <footer><a href="#p1">需求与目录 ↑</a><span>第三方可视语音信箱　 /　2026.12.18</span><b>04　/　10</b></footer></section><section id="p5"><header><b>VVM <span> / </span> SIP</b><small>YAK PHONE　·　INTEGRATION PROPOSAL</small></header>
+    <main><div class="sheet">02　/　Yak 客户端</div><h2>IMAPS 最小取件流程</h2><p>以下命令按参考服务的实现编排。连接先完成 TLS 1.3 双向握手。每条命令使用独立标签并等待对应的完成响应。示例中的口令只表示占位，UID 1 取自当前 SEARCH 结果。</p>
+<pre><code class="language-text">A01 CAPABILITY
+A02 LOGIN &quot;6002&quot; &quot;&lt;mailbox-password&gt;&quot;
+A03 SELECT INBOX
+A04 UID SEARCH UNDELETED
+A05 UID FETCH 1 (UID FLAGS INTERNALDATE RFC822.SIZE)
+A06 UID FETCH 1 (UID FLAGS BODY.PEEK[])
+A07 UID STORE 1 +FLAGS.SILENT (\Seen)
+A08 UID FETCH 1 (UID FLAGS)
+A09 UID STORE 1 -FLAGS.SILENT (\Seen)
+A10 LOGOUT
+</code></pre>
+<p><strong>执行时机</strong>　A01–A05 枚举。A06 获取内容。只有播放开始后才执行 A07。A08 为同步或读回确认。A09 仅在用户选择「标为未听」时发送。</p>
+<table>
+<thead>
+<tr>
+<th>客户端处理</th>
+<th>需要注意的服务端行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>缓存身份</td>
+<td>以账户、服务器与信箱、文件夹、UIDVALIDITY、UID 为键。SELECT 返回的 UIDVALIDITY 改变时，丢弃旧索引与待写操作，全量重建</td>
+</tr>
+<tr>
+<td>加载列表</td>
+<td>A05 不含主叫或转写。当前无 ENVELOPE、BODYSTRUCTURE 或分段 FETCH。先显示日期和状态，按可见行及大小限额用 PEEK 整封取件，超限提示按需下载</td>
+</tr>
+<tr>
+<td>解析返回</td>
+<td>PEEK 响应名为 BODY[]，按 literal 声明的字节数读取。收件时直接请求 BODY[] 或 RFC822 会在读写会话提前置已听</td>
+</tr>
+<tr>
+<td>再次同步</td>
+<td>启动、回前台、联网、手动刷新和 MWI 到达时核对 UID 集及 FLAGS，不能只看最大 UID。当前无 IDLE，NOOP 不返回变化</td>
+</tr>
+</tbody>
+</table>
+<p><strong>删除边界</strong>　首版建议先不开放永久删除。可选的软删除用 +FLAGS.SILENT 设置 <code>\Deleted</code>，撤销用减号。读写模式下 CLOSE 和 EXPUNGE 会清除整个文件夹内所有已标删记录。正常断开使用 LOGOUT。详见 IMAPS 命令清单。</p></main>
+    <footer><a href="#p1">需求与目录 ↑</a><span>第三方可视语音信箱　 /　2026.12.18</span><b>05　/　10</b></footer></section><section id="p6"><header><b>VVM <span> / </span> SIP</b><small>YAK PHONE　·　INTEGRATION PROPOSAL</small></header>
+    <main><div class="sheet">02　/　Yak 客户端</div><h2>解析音频与文字，处理可选 MWI</h2><h3>同一封 MIME 中的附件</h3>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>处理规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Message-Context、From</td>
+<td>按 voice-message 识别语音。显示来电人，匿名或解析失败时显示未知。账户归属来自取件会话</td>
+</tr>
+<tr>
+<td>INTERNALDATE、Date</td>
+<td>当前服务两者表示入箱时间。优先用 INTERNALDATE，缺失时解析合法 Date，再转为本地时区。不得以补拉或通知时间覆盖</td>
+</tr>
+<tr>
+<td>Content-Duration</td>
+<td>当前服务返回整秒，向上取整。缺失时从可解码音频获取时长</td>
+</tr>
+<tr>
+<td>multipart/mixed</td>
+<td>遍历各部分并解码传输编码，不依赖文件名或顺序。参考音频为 audio/wav、codec=g711u、单声道 8 kHz，WAVE 格式码 7</td>
+</tr>
+<tr>
+<td>text/plain</td>
+<td><a href="https://www.gsma.com/newsroom/wp-content/uploads/TS.46-v2.0.pdf#page=21">TS.46 §2.1.5</a> 的 X-Transcription 在文字部分。Source-ID 与该文字部分自己的 Content-ID 相等。没有转写则隐藏区域</td>
+</tr>
+</tbody>
+</table>
+<p>预设文本的 <code>X-Demo-Source: fixture</code> 仅用于本地演示。正式客户端不能要求该字段。未来如支持异步转写替换，同一 UIDVALIDITY 内按 X-Original-Msg-UID 合并，保留原时间和状态。当前服务未实现替换流程。</p>
+<h3>P1　SIP 消息等待指示</h3>
+<p>按账户配置订阅服务。使用 <a href="https://www.rfc-editor.org/rfc/rfc3842.html">RFC 3842</a> 的 <code>message-summary</code>，解析 <code>application/simple-message-summary</code>。以下仅为通知正文示意。</p>
+<pre><code class="language-text">Messages-Waiting: yes
+Message-Account: sip:6002@pbx.example
+Voice-Message: 1/0 (0/0)
+</code></pre>
+<p>示例为 1 条未听、0 条已听，括号内是紧急计数。根据已验证的订阅对话映射账户，处理 NOTIFY 响应、续订、退订和重连。通知可以合并或漏达，取件后以实际信箱状态校正。不要按通知次数累加，也不要把通知写进聊天列表。</p></main>
+    <footer><a href="#p1">需求与目录 ↑</a><span>第三方可视语音信箱　 /　2026.12.18</span><b>06　/　10</b></footer></section><section id="p7"><header><b>VVM <span> / </span> SIP</b><small>YAK PHONE　·　INTEGRATION PROPOSAL</small></header>
+    <main><div class="sheet">02　/　Yak 客户端</div><h2>双方联调与验收</h2><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>给 Yak 的验证动作</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Y01</td>
+<td>将两份样本分配到 6002、6003，两个 UID 都是 1</td>
+<td>同一主叫的两条录音不合并，每个筛选页各一条</td>
+</tr>
+<tr>
+<td>Y02</td>
+<td>解析 6002 和 6003，先浏览再播放</td>
+<td>6002 显示示例文字和 1 秒测试音，6003 仅有 2 秒测试音。浏览不置已听</td>
+</tr>
+<tr>
+<td>Y03</td>
+<td>不订阅 MWI，设备离线时产生留言，次日打开应用</td>
+<td>主动刷新补齐，显示原入箱时间。再次刷新无重复</td>
+</tr>
+<tr>
+<td>Y04</td>
+<td>手机播放，平板刷新并标为未听</td>
+<td>两端状态先同步为已听，再同步为未听。音频下载失败不置已听</td>
+</tr>
+<tr>
+<td>Y05</td>
+<td>同一信箱连续收到相同 MWI，或推送完全丢失</td>
+<td>角标一致，收听后刷新为 0 条未听，列表无重复</td>
+</tr>
+<tr>
+<td>Y06</td>
+<td>客户端无证书、证书信箱不匹配，或撤销一台设备</td>
+<td>对应连接或操作被拒。其他设备仍可正常取件</td>
+</tr>
+<tr>
+<td>Y07</td>
+<td>服务器重启并重用 UID 1，UIDVALIDITY 改变</td>
+<td>清除旧索引，不能用离线旧操作覆盖新留言</td>
+</tr>
+</tbody>
+</table>
+<h3>联调顺序</h3>
+<ol>
+<li><strong>离线解析</strong>　将 6002.eml、6003.eml 和 预期元数据 导入单元测试。无需访问真实服务器。</li>
+<li><strong>协议联调</strong>　运行 参考验证程序 检查无 MWI 取件，再运行 端到端脚本 检查 MWI 和证书隔离。脚本使用模拟客户端，不代表 Yak 真机已通过。</li>
+<li><strong>客户端联测</strong>　服务端提供设备可达的域名、信任链、每台设备的测试身份和脱敏测试信箱。Yak 团队确认 IMAP 库可关闭自动 IDLE、按需使用 PEEK 与自选证书，并反馈 MWI 订阅是否由现有 SIP 栈负责。</li>
+</ol>
+<p><strong>不要求首版接入</strong>　HTTPS 演示控制台、模拟来电按钮、SIP 录音、SMTP 上传、运营商短信激活、APNs 注册、自动转写管理和问候语编辑。</p></main>
+    <footer><a href="#p1">需求与目录 ↑</a><span>第三方可视语音信箱　 /　2026.12.18</span><b>07　/　10</b></footer></section><section id="p8"><header><b>VVM <span> / </span> SIP</b><small>YAK PHONE　·　INTEGRATION PROPOSAL</small></header>
+    <main><div class="sheet">03　/　协议与实现</div><h2>服务端已实现的协议范围</h2><blockquote>
+<p><strong>已实现的是可运行的互通子集。</strong> 参照 <a href="https://www.gsma.com/newsroom/wp-content/uploads/TS.46-v2.0.pdf#page=8">GSMA TS.46 v2.0 表 3</a> 核对必选及可选能力。下表描述随包代码的行为，不声明通过全规范或 v3.0 一致性验证。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>接口与依据</th>
+<th>可复现行为</th>
+<th>主要限制与源码入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SIP、RTP · <a href="https://www.rfc-editor.org/rfc/rfc3261.html">RFC 3261</a>、<a href="https://www.rfc-editor.org/rfc/rfc3551.html">3551</a></td>
+<td>INVITE、振铃、应答、ACK、提示音、接收 PCMU、BYE 后入箱</td>
+<td>SIP/UDP、RTP 限回环。无公网中继认证或 SRTP。见 sipdemo/server.go、audio.go</td>
+</tr>
+<tr>
+<td>MWI · <a href="https://www.rfc-editor.org/rfc/rfc3842.html">RFC 3842</a></td>
+<td>订阅、初始计数、变化通知、退订。测试见 sipdemo/probe.py</td>
+<td>简化订阅，未完成认证和重传。见 sipdemo/mwi.go</td>
+</tr>
+<tr>
+<td>IMAP · TS.46 §2.1、<a href="https://www.rfc-editor.org/rfc/rfc3501.html">RFC 3501</a></td>
+<td>LOGIN、SELECT、UID SEARCH / FETCH / STORE，标志同步</td>
+<td>INBOX 和整封取件子集。见 imapdemo/server.go</td>
+</tr>
+<tr>
+<td>MIME · §2.1.5</td>
+<td>G.711 μ-law WAV 与可选 UTF-8 文本，原始时间及秒级时长</td>
+<td>文字为测试样例，未实现自动识别与异步替换。见 media.go</td>
+</tr>
+<tr>
+<td>设备认证 · <a href="https://www.rfc-editor.org/rfc/rfc8446.html#section-4.3.2">TLS 1.3</a></td>
+<td>IMAPS 和 HTTPS 要求客户端证书，按指纹授权，支持单设备解绑</td>
+<td>临时身份。未实现生产签发和续期。见 identity.go、store.go、app.go</td>
+</tr>
+</tbody>
+</table>
+<h3>服务端仍需交付</h3>
+<ul>
+<li><strong>真机联调前</strong>　提供独立的可达测试环境、服务端域名、证书信任链、按设备发放的身份与测试信箱。演示只监听 127.0.0.1，手机不能直连开发机的回环地址。</li>
+<li><strong>上线前</strong>　实现持久化、稳定 UID、授权中继、媒体保护和失败恢复。进一步补齐 SMTP 投递、账户开通、通知注册、真实 Push 与所选协议必选项。</li>
+</ul>
+<p>源码路径均相对 demo 目录。完整函数、测试及差异索引见 docs/03-implementation.md，逐条要求见 docs/TS46-matrix.md。</p></main>
+    <footer><a href="#p1">需求与目录 ↑</a><span>第三方可视语音信箱　 /　2026.12.18</span><b>08　/　10</b></footer></section><section id="p9"><header><b>VVM <span> / </span> SIP</b><small>YAK PHONE　·　INTEGRATION PROPOSAL</small></header>
+    <main><div class="sheet">04　/　SIP 接入</div><h2>PBX 如何把未接来电送入信箱</h2><p>用户不接听 6002。PBX 保持主叫通话，结束未接分支，再向录音入口建立一条新的 SIP 会话。Yak 关闭或设备断网时，这条服务端路径仍可运行。</p>
+<h3>Asterisk 的最小转接片段</h3>
+<pre><code class="language-text">[vvm-ingress]
+exten =&gt; 6002,1,Dial(Local/6002@unanswered/n,2)
+ same =&gt; n,GotoIf($[&quot;${DIALSTATUS}&quot; = &quot;NOANSWER&quot;]?leave:done)
+ same =&gt; n(leave),NoOp(VVM-TEST-NOANSWER)
+ same =&gt; n,Dial(PJSIP/6002@vvm-test,10)
+ same =&gt; n(done),Hangup()
+</code></pre>
+<p>这是随包的隔离测试片段。Local 通道模拟终端振铃，2 秒用于测试超时。第二个 <a href="https://docs.asterisk.org/Asterisk_20_Documentation/API_Documentation/Dialplan_Applications/Dial/">Dial</a> 的 10 秒为等待目标应答的上限。完整上下文、端点及媒体绑定见 examples/asterisk 下的 extensions.conf 和 pjsip.conf。</p>
+<h3>从信令到一条可听留言</h3>
+<ol>
+<li><strong>选信箱。</strong> PJSIP 端点将目标发给 sip:6002@127.0.0.1:15070。6002 是信箱，71111 是模拟主叫。生产环境按可信中继、租户和原被叫解析，拒绝越权、歧义和循环转接。</li>
+<li><strong>应答。</strong> 录音入口接受带 SDP 的 INVITE，回 180 和带 SDP 的 200。主叫侧 ACK 后收到提示音。演示固定为 RTP/AVP、PT 0、PCMU、8 kHz 单声道。</li>
+<li><strong>录制。</strong> 提示音结束才收录主叫方向的 RTP。主叫挂机后，服务处理 BYE，向信箱提交音频。按本地实现，无采样时跳过，少于 100 毫秒的非空录音提交失败。</li>
+<li><strong>取件。</strong> 入箱成功后通知订阅者。Yak 通过 IMAP 读取已保存的 MIME，播放不占用通话通道。若 MWI 在 PBX 上订阅，还需为 PBX 对接计数同步，呼叫转接不会自动建立该通道。</li>
+</ol>
+<p><strong>生产边界</strong>　应答、忙线、拒接、故障和取消分别路由。公网部署前补齐信令认证、SRTP、媒体中继、持久化及重试。测试用的固定主叫、回环地址和短等待不能作为生产参数。</p></main>
+    <footer><a href="#p1">需求与目录 ↑</a><span>第三方可视语音信箱　 /　2026.12.18</span><b>09　/　10</b></footer></section><section id="p10"><header><b>VVM <span> / </span> SIP</b><small>YAK PHONE　·　INTEGRATION PROPOSAL</small></header>
+    <main><div class="sheet">04　/　SIP 接入</div><h2>复现方法与联测交接</h2><h3>从源码包根目录运行</h3>
+<pre><code class="language-sh">python3 -B examples/yak/samples.py
+python3 -B examples/yak/samples.py --live
+(cd demo &amp;&amp; python3 -B verify.py)
+sh examples/asterisk/run.sh
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>验证对象</th>
+<th>已验证的动作</th>
+<th>仍需联调</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>两封 EML 样本</td>
+<td>同一主叫在两个信箱均为 UID 1。一个带文字，一个仅有录音</td>
+<td>Yak 的归属、音频解码与显示</td>
+</tr>
+<tr>
+<td>无 MWI 的取件路径</td>
+<td>IMAPS 查询、PEEK、已听与未听、标删与撤销</td>
+<td>真机离线后重连和缓存重建</td>
+</tr>
+<tr>
+<td>双设备、单信箱</td>
+<td>证书隔离、解绑后阻止已有会话读取，另一端继续使用。MWI 按未听/已听变化</td>
+<td>真实客户端证书选择、订阅续期及后台行为</td>
+</tr>
+<tr>
+<td>真实 PBX 软件</td>
+<td>Asterisk 20.11.1 在同一隔离容器走 NOANSWER 分支。约 2 秒 440 Hz 合成音录入 6002，IMAPS 与 HTTPS 返回的音频逐样本比对通过</td>
+<td>真实中继、网络媒体协商、终端并行响铃与取消</td>
+</tr>
+</tbody>
+</table>
+<p>第一项只需 Python 3.9+。协议测试还需要 Go 1.24+ 和支持 TLS 1.3 的 Python。最后一项使用本机 Docker 构建 Asterisk 测试环境，构建阶段需要下载依赖，呼叫在断网容器中完成，无外部通话。</p>
+<h3>建议双方确认的三件事</h3>
+<ol>
+<li>Yak 首版能否先支持按账户配置 IMAPS、选择客户端证书、完整 MIME 取件和播放？</li>
+<li>Yak 的 SIP 栈能否按账户配置 MWI 订阅目标并触发刷新？如暂时不支持，保留主动同步即可。</li>
+<li>服务端团队提供可达的测试环境后，双方以 Y01–Y07 验收并记录版本。未完成真机联测前，不对外承诺推送与兼容性。</li>
+</ol>
+<p>详细生产路由、报文和失败处理见 docs/04-SIP-deposit.md。测试环境说明见 examples/asterisk/README.md。</p></main>
+    <footer><a href="#p1">需求与目录 ↑</a><span>第三方可视语音信箱　 /　2026.12.18</span><b>10　/　10</b></footer></section></body></html>
